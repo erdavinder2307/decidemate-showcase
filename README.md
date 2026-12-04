@@ -13,9 +13,6 @@ Made by Solidev Electrosoft, a small product studio in India: https://solidevele
 
 ## What it does
 
-Based on the product source, November 2026. Features that are built for the next release but may not be in the
-current App Store version yet are listed separately under "Coming in the next version".
-
 **Make a decision**
 
 - **Your own lists.** A list is a question and two or more options. Add or remove options; the app refuses a list with fewer than two options and a list name you already used. Tag each list with a category such as Health, Finance, Travel or Food.
@@ -33,76 +30,39 @@ current App Store version yet are listed separately under "Coming in the next ve
 
 - **Cupertino style on iPhone and iPad**, with light and dark themes that follow the system.
 
-## Coming in the next version
-
-Built in the development version for the next release. These may not be in the current App Store version yet.
-
-- **Smart Spin, weighted by your own history.** With no history every option is equally likely. After that the pick is nudged by how often each option has come up on that list, what came up at similar times (morning, afternoon, evening or night; weekday or weekend) and the most recent spins. The nudge is mild by design, so any option can still win.
-- **Scratch to reveal.** The result is covered until you scratch it away, and the dial gives a short vibration when it locks in.
-- **A confidence label.** Low, Medium or High, with a one-line explanation, based on how closely the pick matches your past choices on that list.
-- **Insights for each list.** How often each option was picked, and plain-language notes such as a time-of-day or weekday pattern, a clear favorite, an option you rarely pick, or one you have not picked in a while. They stay hidden until you reveal the result, so they never spoil it. You can clear a list's results and start again.
-- **Use it without an account.** A four-page intro with a Skip button, then "Continue without account". The choice is remembered, and you can sign in later from Profile.
-- **Sign in with Apple, Google, or email and password,** and a **Profile** where you change your display name and photo.
-- **Delete your account** from inside the app.
-- **Updating keeps your lists and history** from the current version.
-
 ## Architecture
-
-The diagram and the design rules below describe the development version of the app.
 
 ```mermaid
 flowchart LR
     subgraph Phone["Phone"]
         UI["Mobile app<br/>Flutter, Cupertino style"]
-        ENGINE["On-device decision logic<br/>history-weighted pick,<br/>confidence label, insights"]
         DB[("Local database<br/>lists, options, spin history")]
-        PREFS[("Preferences<br/>intro done, guest choice")]
-        OLD[("Previous version's database<br/>if present")]
+        PREFS[("Preferences")]
     end
 
-    subgraph Cloud["Cloud backend (only for accounts)"]
-        AUTH["Authentication<br/>Apple, Google, email and password"]
-        PROFILE[("Document database<br/>one profile record per user")]
-        FILES["File storage<br/>profile photos"]
-    end
-
-    UI --> ENGINE
-    ENGINE <--> DB
     UI <--> DB
     UI <--> PREFS
-    OLD -- "one-time import" --> DB
-    UI -- "sign in, sign out, delete account" --> AUTH
-    UI <--> PROFILE
-    UI -- "profile photo" --> FILES
 ```
 
 Design rules that run through the code:
 
-- **Decisions are stored on the device.** Lists, options and spin history are read and written in an on-device database. The cloud holds an account's profile record and photo.
-- **No account is required.** The app gate sends a signed-in user to the dashboard, a first-time user to the intro, and a user who chose "Continue without account" straight back to the dashboard.
-- **The "smart" part is plain, readable logic.** The weighted pick, the confidence label and the insights are small on-device functions over the spin history. No model or AI service is called.
-- **Chance first, history second.** The history only nudges the odds. With no history, or one option, nothing is skewed.
-- **The result is never spoiled.** The result stays covered until you scratch it, and the insights are refreshed only after the reveal.
-- **An update never loses data and never blocks the app.** Importing the previous version's data runs once inside one database transaction, so an interrupted import leaves nothing behind and runs again next launch.
+- **Decisions are stored on the device.** Lists, options and spin history are read and written in an on-device database. No account and no server are needed.
+- **Look back without a backend.** The dashboard, insights and history are worked out on the device from the stored spin history.
 
 ## Tech stack
 
-| Layer | Technology | Version |
-|---|---|---|
-| Mobile | Flutter | 3.44 |
-| Mobile | Dart SDK | ^3.5.4 |
-| Mobile | sqflite (on-device SQLite), path, path_provider | 2.0 / 1.8 / 2.1 |
-| Mobile | shared_preferences | 2.3 |
-| Mobile | FlutterFire: core, auth, Firestore, storage | 3.3 / 5.1 / 5.2 / 12.1 |
-| Mobile | google_sign_in, sign_in_with_apple | 6.2 / 6.1 |
-| Mobile | image_picker, image_cropper | 1.0 / 7.1 |
-| Mobile | intl, uuid | 0.17 / 4.5 |
-| Mobile | font_awesome_flutter, cupertino_icons | 11.0 / 1.0 |
-| iOS | Minimum iOS, iPhone and iPad | 12.0 |
-| Cloud | Firebase Authentication, Cloud Firestore (profile records), Cloud Storage for Firebase (profile photos) | - |
-| Tests | flutter_test, integration_test; sqflite_common_ffi for database tests | - |
-| Lints | flutter_lints | 5.0 |
-| Builds | Xcode | - |
+| Layer | Technology |
+|---|---|
+| Mobile | Flutter |
+| Mobile | Dart SDK |
+| Mobile | sqflite (on-device SQLite), path, path_provider |
+| Mobile | shared_preferences |
+| Mobile | intl, uuid |
+| Mobile | font_awesome_flutter, cupertino_icons |
+| iOS | iPhone and iPad |
+| Tests | flutter_test, integration_test; sqflite_common_ffi for database tests |
+| Lints | flutter_lints |
+| Builds | Xcode |
 
 ## How we build
 
