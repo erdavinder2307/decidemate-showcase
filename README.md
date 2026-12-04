@@ -1,4 +1,14 @@
+<p align="center">
+  <img src="docs/media/banner.jpg" alt="DecideMate Pro: write down your options, spin the dial, and let it decide" width="100%">
+</p>
+
 # DecideMate Pro
+
+<p>
+  <a href="https://apps.apple.com/app/id6738579894"><img alt="Download on the App Store" src="https://img.shields.io/badge/App_Store-Download-0D96F6?logo=apple&logoColor=white"></a>
+  <img alt="iPhone and iPad" src="https://img.shields.io/badge/iPhone_%2B_iPad-000000?logo=apple&logoColor=white">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white">
+</p>
 
 A decision-helper app: write down your options, spin the dial, and see which one comes up.
 
@@ -10,6 +20,14 @@ Made by Solidev Electrosoft, a small product studio in India: https://solidevele
 ## Get the app
 
 - App Store (iPhone and iPad): https://apps.apple.com/app/id6738579894
+
+## Screenshots
+
+Screenshots from the App Store listing (version 1.0.1).
+
+<p align="center">
+  <img src="docs/media/screenshots.jpg" alt="App screenshots" width="100%">
+</p>
 
 ## What it does
 
